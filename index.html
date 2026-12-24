@@ -1,649 +1,1302 @@
 <!DOCTYPE html>
-<html lang="id" class="dark">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Untukmu yang Tak Sempat Kumiliki - Novel Interaktif</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkBg: '#0b0d14',
-                        cardBg: '#151824',
-                        cardBorder: '#232738',
-                        accentRed: '#ff4d6d',
-                        accentGreen: '#10b981',
-                        accentPurple: '#8b5cf6'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Georgia', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #0b0d14;
-            color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
-            overflow-x: hidden;
-        }
-        .title-font {
-            font-family: 'Cinzel', serif;
-        }
-        .story-font {
-            font-family: 'Lora', serif;
-        }
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0b0d14;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #232738;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #374151;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinta Dani dan Tyas — Bab 1 sampai Bab 20</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Transisi mulus antar tema dan ukuran teks */
+    body {
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Tema Terang (Default) */
+    .theme-light {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #fff1f2;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --accent-primary: #e11d48;
+      --accent-hover: #be123c;
+    }
+
+    /* Tema Sepia */
+    .theme-sepia {
+      --bg-page: #f6efe2;
+      --bg-surface: #fcf8f0;
+      --bg-subtle: #efe5d3;
+      --bg-accent-soft: #faece8;
+      --text-main: #3b2f23;
+      --text-muted: #6e5c4a;
+      --border-soft: #e2d4be;
+      --accent-primary: #b43c4a;
+      --accent-hover: #962e3a;
+    }
+
+    /* Tema Gelap */
+    .theme-dark {
+      --bg-page: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-subtle: #334155;
+      --bg-accent-soft: #3b1924;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border-soft: #334155;
+      --accent-primary: #fb7185;
+      --accent-hover: #f43f5e;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border-color: var(--border-soft);
+    }
+
+    .subtle-box {
+      background-color: var(--bg-subtle);
+      border-color: var(--border-soft);
+    }
+
+    .muted-text {
+      color: var(--text-muted);
+    }
+
+    /* Ukuran huruf bacaan */
+    .reading-sm {
+      font-size: 0.975rem;
+      line-height: 1.75;
+    }
+
+    .reading-md {
+      font-size: 1.125rem;
+      line-height: 1.9;
+    }
+
+    .reading-lg {
+      font-size: 1.3rem;
+      line-height: 2.0;
+    }
+
+    /* Scrollbar halus untuk daftar bab */
+    .chapter-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chapter-list::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chapter-list::-webkit-scrollbar-thumb {
+      background-color: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Tampilan cetak / simpan sebagai PDF */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 12pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-prose {
+        color: #000000 !important;
+        font-size: 12pt !important;
+        line-height: 1.8 !important;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-start pb-12 px-3 sm:px-4">
+<body class="theme-light font-sans antialiased min-h-screen flex flex-col">
 
-    <div class="w-full max-w-xl mx-auto pt-6 flex flex-col items-center">
-        
-        <!-- Top Genre Badges/Pills -->
-        <div class="flex flex-wrap justify-center gap-2 mb-6 text-xs sm:text-sm font-medium">
-            <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-purple-900/50 text-purple-300 shadow-sm">Novel Romantis</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-purple-900/50 text-purple-300 shadow-sm">Cinta & Takdir</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-purple-900/50 text-purple-300 shadow-sm">Sad Romance</span>
-            <span class="px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-purple-900/50 text-purple-300 shadow-sm">Slice of Life</span>
+  <!-- Toast / Kotak Pesan Notifikasi (Pengganti alert) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print" aria-live="polite"></div>
+
+  <!-- Header Utama -->
+  <header class="sticky top-0 z-30 border-b surface-card backdrop-blur-md bg-opacity-95 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <!-- Judul & Identitas -->
+      <div class="flex items-center gap-3">
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden p-2.5 rounded-xl border subtle-box hover:opacity-80 transition active:scale-95"
+          aria-label="Buka daftar bab"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight">Cinta Dani dan Tyas</h1>
+          </div>
+          <p class="text-xs muted-text">Cerita Remaja • Bab 1 – Bab 20 • Interaktif &amp; Bisa Diunduh</p>
         </div>
+      </div>
 
-        <!-- Novel Main Title & Author Info -->
-        <div class="text-center mb-6 px-2">
-            <h1 class="title-font text-2xl sm:text-4xl font-extrabold tracking-wide text-white leading-snug sm:leading-tight uppercase mb-3 drop-shadow-md">
-                UNTUKMU YANG TAK SEMPAT KUMILIKI
-            </h1>
-            <p class="text-slate-300 text-sm sm:text-base italic mb-3">
-                Karya: <span class="font-semibold underline underline-offset-4 decoration-rose-500 text-white">JalonStarboy</span>
-            </p>
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-950/40 border border-rose-800/50 text-rose-300 text-xs sm:text-sm font-medium">
-                <i class="fa-solid fa-heart text-rose-500 text-xs"></i>
-                <span>Tokoh Utama: <strong>Rizal & Aisyah</strong></span>
-            </div>
-        </div>
+      <!-- Tombol Unduh & Cetak Cepat -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          id="downloadChapterBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition flex items-center gap-1.5 active:scale-95"
+          title="Unduh bab yang sedang dibuka (.txt)"
+        >
+          <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>Unduh Bab</span>
+        </button>
 
-        <!-- Control Action Bar Container (Identical to User Reference Image) -->
-        <div class="w-full bg-cardBg border border-cardBorder rounded-2xl p-3 sm:p-4 mb-5 shadow-xl">
-            <!-- Row 1: Main Action Buttons -->
-            <div class="grid grid-cols-12 gap-2 mb-3">
-                <!-- Daftar Isi Button (Red Active Glow) -->
-                <button id="btnDaftarIsi" onclick="toggleDrawer()" class="col-span-5 bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-semibold py-3 px-3 rounded-xl flex items-center justify-center gap-2.5 shadow-lg shadow-rose-950/40 transition active:scale-95">
-                    <i class="fa-solid fa-list-ul text-lg"></i>
-                    <span class="text-sm sm:text-base">Daftar Isi</span>
-                </button>
+        <button
+          id="downloadAllTxtBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition flex items-center gap-1.5 active:scale-95"
+          title="Unduh seluruh cerita Bab 1–20 (.txt)"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          <span>Semua Bab (.TXT)</span>
+        </button>
 
-                <!-- Bookmark Button -->
-                <button onclick="toggleBookmark()" id="btnBookmark" class="col-span-2 bg-[#1c2030] hover:bg-[#252a3f] text-slate-300 border border-cardBorder rounded-xl flex items-center justify-center transition active:scale-95" title="Tandai Halaman">
-                    <i id="bookmarkIcon" class="fa-regular fa-bookmark text-lg"></i>
-                </button>
+        <button
+          id="downloadAllHtmlBtn"
+          type="button"
+          class="hidden sm:inline-flex px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition items-center gap-1.5 active:scale-95"
+          title="Unduh ebook lengkap Bab 1–20 (.html)"
+        >
+          <span>Ebook (.HTML)</span>
+        </button>
 
-                <!-- Font Size Scaling Controls -->
-                <div class="col-span-5 bg-[#1c2030] border border-cardBorder rounded-xl flex items-center justify-between px-3 py-1 text-xs sm:text-sm font-semibold text-slate-200">
-                    <button onclick="changeFontSize(-10)" class="hover:text-rose-400 p-1 transition" title="Kecilkan Font">A-</button>
-                    <span id="fontSizeDisplay" class="text-slate-400 font-mono text-xs">100%</span>
-                    <button onclick="changeFontSize(10)" class="hover:text-rose-400 p-1 transition" title="Besarkan Font">A+</button>
-                </div>
-            </div>
-
-            <!-- Row 2: Secondary Utilities + Prominent Download Button -->
-            <div class="grid grid-cols-12 gap-2">
-                <!-- Small Utility Icons -->
-                <div class="col-span-5 bg-[#1c2030] border border-cardBorder rounded-xl flex items-center justify-around px-2 py-2 text-slate-400">
-                    <button onclick="openSettings()" class="hover:text-white transition p-1" title="Pengaturan"><i class="fa-solid fa-gear"></i></button>
-                    <button onclick="toggleReaderMode()" class="hover:text-white transition p-1" title="Mode Baca Fokus"><i class="fa-solid fa-book-open"></i></button>
-                    <button onclick="toggleTheme()" class="hover:text-white transition p-1" title="Ganti Tema"><i class="fa-solid fa-moon text-rose-400"></i></button>
-                </div>
-
-                <!-- Green Download Button -->
-                <button onclick="downloadNovelModal()" class="col-span-7 bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 px-3 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/30 transition active:scale-95">
-                    <i class="fa-solid fa-download text-base"></i>
-                    <span class="text-sm">Download</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Alert Info Banner Box -->
-        <div id="alertBanner" class="w-full bg-cardBg border border-cardBorder rounded-2xl p-4 mb-6 relative shadow-lg">
-            <button onclick="closeAlert()" class="absolute top-3 right-3 text-slate-500 hover:text-slate-300 transition text-sm p-1">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="flex items-start gap-3 pr-6">
-                <div class="w-8 h-8 rounded-full bg-rose-500/20 text-rose-500 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <i class="fa-solid fa-circle-info text-base"></i>
-                </div>
-                <div>
-                    <h4 class="font-bold text-white text-sm mb-1">Selamat Membaca!</h4>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        Gunakan tombol <strong class="text-rose-400 font-semibold">Daftar Isi</strong> di atas untuk berpindah bab. Anda juga dapat mengklik tombol <strong class="text-emerald-400 font-semibold">Download</strong> untuk menyimpan novel ini dan membacanya secara offline tanpa koneksi internet.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Novel Reader Screen -->
-        <main id="readerContainer" class="w-full bg-cardBg border border-cardBorder rounded-2xl p-5 sm:p-8 shadow-2xl relative transition-all duration-300">
-            <!-- Header Chapter Info -->
-            <div class="border-b border-cardBorder pb-4 mb-6">
-                <div class="text-xs font-semibold uppercase tracking-wider text-rose-400 mb-1" id="currentSectionTitle">
-                    BAGIAN I — AWAL DARI SEGALANYA
-                </div>
-                <h2 class="text-xl sm:text-2xl font-bold text-white font-serif" id="currentChapterTitle">
-                    Bab 1 — Gadis di Antara Keramaian
-                </h2>
-            </div>
-
-            <!-- Chapter Content Body -->
-            <div id="chapterContent" class="story-font text-slate-300 leading-relaxed text-base sm:text-lg space-y-4 text-justify">
-                <!-- Content injected dynamically via JS -->
-            </div>
-
-            <!-- Chapter End Quote Box (Visible on Chapter 35) -->
-            <div id="quoteBox" class="hidden mt-8 p-5 bg-gradient-to-br from-rose-950/40 to-purple-950/40 border border-rose-500/30 rounded-xl text-center">
-                <p class="text-xs uppercase tracking-widest text-rose-400 font-bold mb-2">Inti Novel</p>
-                <p class="italic text-slate-200 text-sm sm:text-base leading-relaxed story-font">
-                    “Aisyah, jika suatu hari kamu bertanya siapa yang pernah mencintaimu dengan tulus, mungkin namaku tidak akan pernah kamu sebut. Namun, aku akan selalu mengingatmu sebagai seseorang yang pernah membuatku percaya bahwa kebahagiaan bisa sesederhana melihat satu nama muncul di layar ponselku.” ❤️
-                </p>
-            </div>
-
-            <!-- Bottom Chapter Navigation Controls -->
-            <div class="border-t border-cardBorder pt-6 mt-8 flex items-center justify-between gap-2">
-                <button id="btnPrevChapter" onclick="navigateChapter(-1)" class="px-4 py-2.5 rounded-xl bg-[#1c2030] hover:bg-slate-800 text-slate-300 text-xs sm:text-sm font-medium flex items-center gap-2 border border-cardBorder transition disabled:opacity-30 disabled:cursor-not-allowed">
-                    <i class="fa-solid fa-chevron-left"></i> Bab Sebelumnya
-                </button>
-                <span id="chapterIndicator" class="text-xs text-slate-400 font-mono">1 / 35</span>
-                <button id="btnNextChapter" onclick="navigateChapter(1)" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-medium flex items-center gap-2 transition disabled:opacity-30 disabled:cursor-not-allowed">
-                    Bab Selanjutnya <i class="fa-solid fa-chevron-right"></i>
-                </button>
-            </div>
-        </main>
-
-        <!-- Footer Info -->
-        <footer class="mt-8 text-center text-xs text-slate-500">
-            <p>© 2026 Jalon Starboy. Semua Hak Cipta Dilindungi.</p>
-            <p class="mt-1">Tidak semua orang yang kita cintai ditakdirkan untuk kita miliki.</p>
-        </footer>
+        <button
+          id="printBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition flex items-center gap-1.5 active:scale-95"
+          title="Cetak atau simpan sebagai PDF"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>PDF / Cetak</span>
+        </button>
+      </div>
     </div>
 
-    <!-- Sliding Side Drawer / Modal for "Daftar Isi" -->
-    <div id="drawerOverlay" onclick="toggleDrawer()" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-40 hidden transition-opacity"></div>
-    <div id="drawerContent" class="fixed top-0 left-0 bottom-0 w-full max-w-md bg-[#0f121d] border-r border-cardBorder z-50 transform -translate-x-full transition-transform duration-300 flex flex-col">
-        <!-- Drawer Header -->
-        <div class="p-4 border-b border-cardBorder flex items-center justify-between bg-cardBg">
+    <!-- Bilah Pengaturan Kenyamanan Baca -->
+    <div class="border-t subtle-box">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <!-- Pengaturan Ukuran Huruf -->
+        <div class="flex items-center gap-2">
+          <span class="muted-text font-medium">Ukuran Huruf:</span>
+          <div class="inline-flex rounded-lg border p-0.5 surface-card" role="group" aria-label="Ukuran huruf">
+            <button data-font-size="sm" type="button" class="font-size-btn px-2.5 py-1 rounded-md font-medium transition">Kecil</button>
+            <button data-font-size="md" type="button" class="font-size-btn px-2.5 py-1 rounded-md font-medium transition bg-rose-600 text-white">Sedang</button>
+            <button data-font-size="lg" type="button" class="font-size-btn px-2.5 py-1 rounded-md font-medium transition">Besar</button>
+          </div>
+        </div>
+
+        <!-- Pengaturan Tema Baca -->
+        <div class="flex items-center gap-2">
+          <span class="muted-text font-medium">Mode Baca:</span>
+          <div class="inline-flex rounded-lg border p-0.5 surface-card" role="group" aria-label="Mode warna baca">
+            <button data-theme="light" type="button" class="theme-btn px-2.5 py-1 rounded-md font-medium transition bg-rose-600 text-white">Terang</button>
+            <button data-theme="sepia" type="button" class="theme-btn px-2.5 py-1 rounded-md font-medium transition">Sepia</button>
+            <button data-theme="dark" type="button" class="theme-btn px-2.5 py-1 rounded-md font-medium transition">Gelap</button>
+          </div>
+        </div>
+
+        <!-- Indikator Kemajuan Baca -->
+        <div class="flex items-center gap-2 ml-auto sm:ml-0">
+          <span id="progressLabel" class="muted-text font-medium">Bab 1 dari 20</span>
+          <div class="w-24 h-2 rounded-full bg-slate-300/50 overflow-hidden">
+            <div id="progressBar" class="h-full bg-rose-500 transition-all duration-300" style="width: 5%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- Sidebar Daftar Bab 1–20 (Desktop & Drawer Mobile) -->
+    <aside
+      id="chapterSidebar"
+      class="hidden lg:block lg:col-span-4 xl:col-span-3 surface-card border rounded-2xl p-4 shadow-sm no-print lg:sticky lg:top-28"
+    >
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="font-bold text-sm uppercase tracking-wider muted-text">Daftar Bab (1–20)</h2>
+        <button
+          id="closeMobileMenuBtn"
+          type="button"
+          class="lg:hidden p-1.5 rounded-lg subtle-box text-xs font-medium"
+          aria-label="Tutup daftar bab"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <!-- Pencarian Bab -->
+      <div class="relative mb-3">
+        <input
+          id="chapterSearchInput"
+          type="text"
+          placeholder="Cari judul atau tema bab..."
+          class="w-full px-3.5 py-2 text-sm rounded-xl border subtle-box focus:outline-none focus:ring-2 focus:ring-rose-400"
+        />
+      </div>
+
+      <!-- Daftar 20 Bab -->
+      <nav id="chapterListNav" class="chapter-list space-y-1.5 max-h-[62vh] overflow-y-auto pr-1" aria-label="Navigasi Bab"></nav>
+
+      <!-- Catatan Reset Edit -->
+      <div class="mt-4 pt-3 border-t subtle-box flex items-center justify-between gap-2 text-xs">
+        <span class="muted-text">Perubahan tersimpan otomatis</span>
+        <button
+          id="resetAllEditsBtn"
+          type="button"
+          class="text-rose-500 hover:underline font-medium"
+        >
+          Reset Asli
+        </button>
+      </div>
+    </aside>
+
+    <!-- Area Bacaan & Penyunting Bab -->
+    <main class="lg:col-span-8 xl:col-span-9 space-y-5">
+      <article class="surface-card border rounded-2xl p-5 sm:p-8 md:p-10 shadow-sm print-container">
+
+        <!-- Badge & Aksi Edit -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+          <div class="flex items-center gap-2">
+            <span id="chapterBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-500">
+              BAB 1
+            </span>
+            <span id="editedIndicator" class="hidden px-2.5 py-1 rounded-full text-xs font-medium bg-amber-500/15 text-amber-600">
+              Telah Diedit
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="toggleEditBtn"
+              type="button"
+              class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition flex items-center gap-1.5 active:scale-95"
+            >
+              <svg class="w-4 h-4 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span id="toggleEditLabel">Edit Bab Ini</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Judul Bab -->
+        <h2 id="chapterTitle" class="text-2xl sm:text-3xl md:text-4xl font-bold font-serif tracking-tight mb-3"></h2>
+
+        <!-- Kotak Ringkasan Bab -->
+        <div id="summaryBox" class="subtle-box border rounded-xl p-4 mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-rose-500 mb-1">Ringkasan Singkat Bab</p>
+          <p id="chapterSummary" class="text-sm muted-text leading-relaxed"></p>
+        </div>
+
+        <!-- Mode Baca: Narasi Cerita -->
+        <div id="readModeContainer" class="font-serif reading-md print-prose space-y-4"></div>
+
+        <!-- Mode Edit: Penyunting Judul, Ringkasan, dan Narasi -->
+        <div id="editModeContainer" class="hidden space-y-4 no-print">
+          <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-xs sm:text-sm">
+            Kamu bisa menyesuaikan judul, ringkasan, atau isi narasi bab ini. Perubahan otomatis tersimpan di perambanmu dan ikut terunduh saat kamu mengunduh cerita.
+          </div>
+
+          <div>
+            <label for="editTitleInput" class="block text-xs font-semibold uppercase tracking-wider muted-text mb-1.5">
+              Judul Bab
+            </label>
+            <input
+              id="editTitleInput"
+              type="text"
+              class="w-full px-3.5 py-2.5 rounded-xl border subtle-box text-sm sm:text-base font-medium focus:outline-none focus:ring-2 focus:ring-rose-400"
+            />
+          </div>
+
+          <div>
+            <label for="editSummaryInput" class="block text-xs font-semibold uppercase tracking-wider muted-text mb-1.5">
+              Ringkasan Bab
+            </label>
+            <textarea
+              id="editSummaryInput"
+              rows="2"
+              class="w-full px-3.5 py-2.5 rounded-xl border subtle-box text-sm focus:outline-none focus:ring-2 focus:ring-rose-400"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="editContentInput" class="block text-xs font-semibold uppercase tracking-wider muted-text mb-1.5">
+              Isi Narasi Cerita (Pisahkan paragraf dengan baris kosong)
+            </label>
+            <textarea
+              id="editContentInput"
+              rows="12"
+              class="w-full px-3.5 py-2.5 rounded-xl border subtle-box font-serif text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-rose-400"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <button
+              id="revertSingleChapterBtn"
+              type="button"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-amber-500 text-amber-600 transition"
+            >
+              Kembalikan Bab Asli
+            </button>
+
             <div class="flex items-center gap-2">
-                <i class="fa-solid fa-book-bookmark text-rose-500"></i>
-                <h3 class="font-bold text-white text-lg">Daftar Isi (35 Bab)</h3>
-            </div>
-            <button onclick="toggleDrawer()" class="text-slate-400 hover:text-white p-2 text-xl">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <!-- Drawer Body List -->
-        <div id="drawerList" class="flex-1 overflow-y-auto p-4 space-y-4">
-            <!-- Dynamic Sections & Chapters injected by JS -->
-        </div>
-    </div>
-
-    <!-- Modal Download Options -->
-    <div id="downloadModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-cardBg border border-cardBorder rounded-2xl p-6 w-full max-w-sm text-center shadow-2xl">
-            <div class="w-12 h-12 bg-emerald-500/20 text-emerald-400 rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
-                <i class="fa-solid fa-cloud-arrow-down"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">Unduh Novel Lengkap</h3>
-            <p class="text-xs text-slate-400 mb-6">Pilih format unduhan untuk menyimpan seluruh 35 bab novel ini ke perangkat Anda agar dapat dibaca offline.</p>
-            
-            <div class="space-y-3">
-                <button onclick="downloadAsHTML()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-bold py-2.5 rounded-xl flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-file-code"></i> Unduh Format Web (HTML)
-                </button>
-                <button onclick="downloadAsTXT()" class="w-full bg-[#1c2030] hover:bg-slate-800 text-slate-200 font-semibold py-2.5 rounded-xl border border-cardBorder flex items-center justify-center gap-2 transition">
-                    <i class="fa-solid fa-file-lines"></i> Unduh Format Teks (.TXT)
-                </button>
-            </div>
-            
-            <button onclick="closeDownloadModal()" class="mt-5 text-xs text-slate-400 hover:text-white transition">
+              <button
+                id="cancelEditBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:opacity-80 transition"
+              >
                 Batal
-            </button>
+              </button>
+              <button
+                id="saveEditBtn"
+                type="button"
+                class="px-5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white shadow-sm transition active:scale-95"
+              >
+                Simpan Perubahan
+              </button>
+            </div>
+          </div>
         </div>
+
+        <!-- Navigasi Bab Sebelumnya & Bab Berikutnya -->
+        <div class="mt-10 pt-6 border-t subtle-box flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 no-print">
+          <button
+            id="prevChapterBtn"
+            type="button"
+            class="px-4 py-3 rounded-xl border subtle-box hover:border-rose-400 font-medium text-sm flex items-center justify-center sm:justify-start gap-2 transition disabled:opacity-40 disabled:pointer-events-none active:scale-95"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span>Bab Sebelumnya</span>
+          </button>
+
+          <div class="text-center text-xs muted-text self-center">
+            Gunakan tombol panah kiri/kanan atau pilih bab di daftar
+          </div>
+
+          <button
+            id="nextChapterBtn"
+            type="button"
+            class="px-4 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm flex items-center justify-center sm:justify-end gap-2 shadow-sm transition disabled:opacity-40 disabled:pointer-events-none active:scale-95"
+          >
+            <span>Bab Berikutnya</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+      </article>
+
+      <!-- Panel Unduh Lengkap di Bagian Bawah -->
+      <section class="surface-card border rounded-2xl p-5 sm:p-6 shadow-sm no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-base sm:text-lg">Simpan &amp; Unduh Cerita</h3>
+            <p class="text-xs sm:text-sm muted-text mt-0.5">
+              Baca offline kapan saja dalam format teks (.TXT), dokumen web mandiri (.HTML), atau simpan sebagai PDF.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              id="bottomDownloadChapterBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition"
+            >
+              Unduh Bab Ini (.TXT)
+            </button>
+            <button
+              id="bottomDownloadAllTxtBtn"
+              type="button"
+              class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium border subtle-box hover:border-rose-400 transition"
+            >
+              Unduh Bab 1–20 (.TXT)
+            </button>
+            <button
+              id="bottomDownloadAllHtmlBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition"
+            >
+              Unduh Ebook (.HTML)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t subtle-box mt-12 py-6 text-center text-xs muted-text no-print">
+    <div class="max-w-7xl mx-auto px-4">
+      Cerita Fiksi Remaja <strong>"Cinta Dani dan Tyas"</strong> (Bab 1–20) • Dibuat untuk kenyamanan membaca dan belajar menulis.
     </div>
+  </footer>
 
-    <!-- JavaScript Data & Logic -->
-    <script>
-        // Novel Structure Data
-        const novelData = [
-            {
-                section: "BAGIAN I — AWAL DARI SEGALANYA",
-                desc: "Tentang pertemuan sederhana yang diam-diam mengubah hidup seseorang.",
-                chapters: [
-                    {
-                        num: 1,
-                        title: "Bab 1 — Gadis di Antara Keramaian",
-                        content: `Di tengah hiruk-pikuk kafe sore itu, di mana riuh percakapan orang-orang bercampur dengan denting cangkir kopi, Rizal pertama kali melihatnya. Gadis itu duduk di dekat jendela, memegang buku sampul cokelat dengan satu cangkir teh hangat yang mengepul di depannya.<br><br>Sinar matahari senja menerpa rambutnya, menciptakan efek keemasan yang menawan. Rizal tidak pernah percaya pada kiasan "waktu berhenti saat bertemu seseorang", tetapi detik itu, ia ragu. Ada ketenangan yang bertolak belakang dengan keramaian di sekitarnya.<br><br>Rizal tidak pernah menyangka bahwa gadis sederhana dengan senyum tipis itu kelak akan menjadi seseorang yang begitu berarti—dan paling sulit ia lepaskan dalam hidupnya.`
-                    },
-                    {
-                        num: 2,
-                        title: "Bab 2 — Namamu yang Mulai Kuingat",
-                        content: `Pertemuan tak sengaja itu berulang. Sebuah buku yang terjatuh di perpustakaan kota menjadi alasan pertukaran nama yang canggung.<br><br>"Aisyah," ucap gadis itu lembut sambil merapikan hijabnya.<br><br>"Rizal," jawabnya singkat, berusaha menyembunyikan detak jantungnya yang mendadak tidak beratur. Percakapan singkat tentang buku berkembang menjadi obrolan panjang tentang selera musik, hobi, hingga makanan favorit. Hari itu, nama 'Aisyah' secara resmi tersimpan bukan hanya di kontak ponsel Rizal, melainkan di benaknya.`
-                    },
-                    {
-                        num: 3,
-                        title: "Bab 3 — Senyum yang Membuatku Tinggal",
-                        content: `Ada sesuatu dari senyum Aisyah yang sulit dijelaskan Rizal dengan kata-kata. Senyum itu bukan sekadar lengkungan bibir biasa, melainkan seperti tempat pulang bagi Rizal yang sering merasa terasing di kota besar ini.<br><br>Setiap kali Aisyah tertawa kecil karena cerita bodoh yang disampaikan Rizal, Rizal merasa usahanya hari itu terbayar tuntas. Ia mendapati dirinya sengaja tinggal lebih lama di tempat mereka biasa berkumpul hanya demi melihat senyum itu sekali lagi.`
-                    },
-                    {
-                        num: 4,
-                        title: "Bab 4 — Percakapan Sampai Tengah Malam",
-                        content: `Layar ponsel yang menyala di kegelapan kamar menjadi saksi kedekatan mereka. Notifikasi pesan singkat berubah menjadi panggilan suara yang berlangsung hingga larut malam.<br><br>Dari pembicaraan ringan tentang hari yang melelahkan, hingga rahasia dan ketakutan terbesar masa kecil mereka diungkapkan. Mereka saling berbagi impian yang belum pernah diceritakan kepada siapa pun. Keheningan di antara percakapan tidak terasa canggung lagi.`
-                    },
-                    {
-                        num: 5,
-                        title: "Bab 5 — Aku Mulai Menyukaimu",
-                        content: `Rizal terbangun suatu pagi dan menyadari satu hal: ia merindukan Aisyah saat gadis itu tidak ada. Perasaan itu tumbuh tanpa permisi, merayap pelan di sela-sela perhatian kecil mereka.<br><br>Namun, bersamaan dengan timbulnya rasa cinta itu, hadir pula rasa takut. Rizal takut jika pengakuannya akan mengubah dinamika hubungan manis ini. Bagaimana jika Aisyah hanya menganggapnya teman? Ketakutan itu membendung keberaniannya.`
-                    },
-                    {
-                        num: 6,
-                        title: "Bab 6 — Perhatian Kecil Bernama Cinta",
-                        content: `Cinta bagi Rizal saat ini bukan tentang pernyataan megah atau hadiah mahal. Cinta adalah mengingat bahwa Aisyah tidak suka minuman yang terlalu manis, bahwa Aisyah selalu cemas saat hujan deras bertiup, dan menyediakannya payung sebelum ia meminta.<br><br>Melihat Aisyah tersenyum lega saat menerima bantuan kecil itu sudah cukup membuat hari Rizal terasa sempurna.`
-                    },
-                    {
-                        num: 7,
-                        title: "Bab 7 — Andai Kamu Tahu",
-                        content: `Di balik candaan dan godaan ramah di antara mereka, Rizal sering kali tertahan. Di dalam hatinya tersimpan satu kalimat yang selalu tertahan di tenggorokan:<br><br><i>"Aku ingin menjadi alasan kamu tersenyum setiap hari, Aisyah."</i><br><br>Namun kalimat itu hanya menjadi gema sunyi yang disimpan Rizal rapat-rapat dalam pikirannya sendiri.`
-                    }
-                ]
-            },
-            {
-                section: "BAGIAN II — SEMAKIN DEKAT, SEMAKIN TAKUT KEHILANGAN",
-                desc: "Ketika perasaan tumbuh lebih cepat daripada keberanian.",
-                chapters: [
-                    {
-                        num: 8,
-                        title: "Bab 8 — Tempat Favorit Kita",
-                        content: `Sebuah bangku taman di bawah pohon rindang pinggir kota menjadi tempat persembunyian favorit mereka. Di sana, dari atas bukit kecil, mereka menyaksikan lampu-lampu kota mulai menyala.<br><br>Saat Aisyah bercerita dengan antusias tentang masa depannya, Rizal memandangnya dari samping dan berbisik dalam hati, menyertakan dirinya di dalam skenario masa depan tersebut.`
-                    },
-                    {
-                        num: 9,
-                        title: "Bab 9 — Cemburu yang Tak Punya Hak",
-                        content: `Sore itu Rizal melihat Aisyah tertawa bersama seorang pria lain di pelataran kampus. Dada Rizal terasa sesak oleh rasa tidak nyaman yang asing.<br><br>Ia ingin melangkah dan bertanya, tetapi langkahnya terhenti. Rizal tersadar bahwa ia belum memberikan status apa pun pada Aisyah. Ia tak punya hak untuk cemburu.`
-                    },
-                    {
-                        num: 10,
-                        title: "Bab 10 — Kamu Nyaman Denganku, Bukan?",
-                        content: `Saat mereka duduk berdua di sebuah kedai kopi, Aisyah menatap mata Rizal dan bertanya pelan, "Rizal, kamu nyaman kan jalan sama aku?"<br><br>Rizal mengangguk dan tersenyum, "Sangat nyaman, Syah." Padahal ada beribu kalimat lain yang ingin meluap: bahwa ia tidak hanya nyaman, tapi juga mulai menggantungkan bahagianya pada Aisyah.`
-                    },
-                    {
-                        num: 11,
-                        title: "Bab 11 — Hampir Menjadi Kita",
-                        content: `Suatu malam saat hujan lebat memenjarakan mereka di teras toko, tangan mereka tak sengaja bersentuhan saat memegang cangkir hangat. Aisyah tidak menarik tangannya.<br><br>Mata mereka bertemu dalam keheningan yang sarat arti. Momen itu begitu dekat dengan sebuah pengakuan, namun Rizal menahannya karena keraguan yang tiba-tiba menyerang.`
-                    },
-                    {
-                        num: 12,
-                        title: "Bab 12 — Rahasia di Balik Senyummu",
-                        content: `Rizal mulai menyadari ada guratan lelah di balik senyum ceria Aisyah. Aisyah menanggung beban keluarga dan ekspektasi orang tua yang berat.<br><br>Untuk pertama kalinya, Rizal tidak hanya ingin menjadi teman tertawa Aisyah, tetapi seseorang yang siap menjadi sandaran saat gadis itu ingin menangis.`
-                    },
-                    {
-                        num: 13,
-                        title: "Bab 13 — Janji di Bawah Langit Senja",
-                        content: `Langit jingga memudar menjadi keunguan. "Rizal, janji ya, apapun yang terjadi nanti, kita jangan pernah jadi asing," bisik Aisyah.<br><br>Rizal mengangguk mantap dan menggenggam janji itu seolah-olah janji sederhana itu bisa membentengi mereka dari takdir buruk yang mengintai.`
-                    },
-                    {
-                        num: 14,
-                        title: "Bab 14 — Aku Ingin Memilikimu",
-                        content: `Rizal akhirnya memantapkan hati. Ia tidak bisa lagi menyembunyikan perasaan ini. Ia membeli sebuah hadiah kecil dan merencanakan tempat untuk menyatakan cintanya pada Aisyah.<br><br>Namun, tepat sebelum hari yang ia rencanakan tiba, raut wajah dan sikap Aisyah mulai berubah perlahan.`
-                    }
-                ]
-            },
-            {
-                section: "BAGIAN III — KETIKA TAKDIR MULAI MENJAUHKAN",
-                desc: "Ada hal-hal yang tidak bisa diselesaikan hanya dengan cinta.",
-                chapters: [
-                    {
-                        num: 15,
-                        title: "Bab 15 — Seseorang dari Masa Lalumu",
-                        content: `Masa lalu Aisyah kembali mengetuk pintu. Seseorang yang pernah mengisi hati Aisyah dan mendapat restu penuh dari keluarga Aisyah kini hadir kembali.<br><br>Rizal tertegun sadar bahwa ada celah besar dalam kehidupan Aisyah yang tak pernah mampu ia jangkau.`
-                    },
-                    {
-                        num: 16,
-                        title: "Bab 16 — Pesan yang Tak Lagi Sama",
-                        content: `Balasan pesan singkat dari Aisyah mulai memendek. Tidak ada lagi percakapan acak hingga larut malam. Kata 'iya', 'tidak', atau 'sudah' menggantikan cerita-cerita panjang yang biasa Rizal terima.`
-                    },
-                    {
-                        num: 17,
-                        title: "Bab 17 — Apakah Aku Mengganggumu?",
-                        content: `Tak tahan dengan keheningan ini, Rizal memberanikan diri mengirim pesan: <i>"Syah, apa aku mengganggumu?"</i><br><br>Jawaban Aisyah terkesan biasa saja: <i>"Enggak kok Zal, cuma lagi banyak pikiran."</i> Namun Rizal tahu ada tembok dingin yang mulai terbangun di antara mereka.`
-                    },
-                    {
-                        num: 18,
-                        title: "Bab 18 — Jarak yang Tak Terlihat",
-                        content: `Mereka masih bertemu sesekali, namun kehangatan itu telah menguap. Duduk berhadapan rasanya seperti terpisah oleh samudra yang luas. Rizal merindukan sosok Aisyah yang dulu, sosok yang sebenarnya belum pernah resmi ia miliki.`
-                    },
-                    {
-                        num: 19,
-                        title: "Bab 19 — Aku Mendengar Kabar Itu",
-                        content: `Lewat seorang teman baik mereka, kabar itu akhirnya sampai ke telinga Rizal. Orang tua Aisyah telah menjodohkan Aisyah dengan pria pilihan keluarga.<br><br>Dunia Rizal seketika terasa hening. Penjelasan tentang perubahan sikap Aisyah selama ini terjawab sudah.`
-                    },
-                    {
-                        num: 20,
-                        title: "Bab 20 — Hari Ketika Aku Terlambat",
-                        content: `Rizal berlari mencari Aisyah, berniat menyampaikan seluruh isi hatinya yang tertunda. Namun saat bertemu, mata Aisyah yang sembap menunjukkan bahwa keputusan telah dibuat.<br><br>Rizal terlambat. Waktu tak mau menunggunya sampai ia siap membuktikan keberaniannya.`
-                    },
-                    {
-                        num: 21,
-                        title: "Bab 21 — Untuk Apa Aku Bertahan?",
-                        content: `Malam-malam Rizal diisi dengan pertanyaan tanpa arah. Ia sangat mencintai Aisyah, tetapi memaksakan diri hadir di kehidupan Aisyah saat ini hanya akan menambah beban di pundak gadis itu.`
-                    }
-                ]
-            },
-            {
-                section: "BAGIAN IV — CINTA YANG TAK SEMPAT MENJADI MILIK",
-                desc: "Ketika dua orang harus menerima kenyataan yang tidak mereka inginkan.",
-                chapters: [
-                    {
-                        num: 22,
-                        title: "Bab 22 — Pengakuan di Hari Terakhir",
-                        content: `Di bangku taman favorit mereka untuk terakhir kalinya, Rizal akhirnya mengucapkan kalimat yang tertahan selama bertahun-tahun.<br><br>"Aisyah, aku mencintaimu. Sangat mencintaimu." Pengakuan itu keluar bersama seluruh ketulusan dan sesak di dadanya.`
-                    },
-                    {
-                        num: 23,
-                        title: "Bab 23 — Maaf, Rizal",
-                        content: `Air mata Aisyah menetes. "Maafkan aku, Rizal... Maaf."<br><br>Aisyah tidak menolak perasaan itu karena tidak suka, melainkan karena kewajiban dan takdir keluarga membawanya ke arah yang berbeda. Jawaban yang paling menyakitkan adalah saat mengetahui perasaan mereka sebenarnya sama, namun keadaan tak memberi ruang.`
-                    },
-                    {
-                        num: 24,
-                        title: "Bab 24 — Kita yang Hampir Bersama",
-                        content: `Mengenang setiap kenangan manis terasa kian menyakitkan. Mereka adalah dua orang yang 'hampir bersama'. Dan Rizal menyadari, kata 'hampir' menyisakan luka yang jauh lebih dalam daripada tidak pernah mencoba sama sekali.`
-                    },
-                    {
-                        num: 25,
-                        title: "Bab 25 — Tangis yang Tak Kamu Lihat",
-                        content: `Di hadapan Aisyah, Rizal berusaha tersenyum dan berpura-pura tegar. Namun di dalam kamar yang gelap, pertahanan Rizal runtuh total dalam keheningan malam.`
-                    },
-                    {
-                        num: 26,
-                        title: "Bab 26 — Aku Melepaskanmu, Bukan Melupakanmu",
-                        content: `Rizal mengambil keputusan tersulit dalam hidupnya: berhenti berjuang. Mencintai Aisyah berarti menginginkan kebahagiaannya, meskipun kebahagiaan itu tidak diukir bersamanya.`
-                    },
-                    {
-                        num: 27,
-                        title: "Bab 27 — Hari-Hari Tanpa Aisyah",
-                        content: `Hari-hari berjalan lambat. Ponsel Rizal tak lagi berdering di tengah malam. Ia harus terbiasa membunuh kebiasaan merindukan seseorang yang kini harus menjadi orang asing.`
-                    },
-                    {
-                        num: 28,
-                        title: "Bab 28 — Surat yang Tak Pernah Kukirim",
-                        content: `Rizal menulis sepucuk surat panjang berisi ucapan terima kasih dan doa-doa terbaik untuk Aisyah. Setelah selesai, ia melipatnya dan menyimpannya di laci terkunci. Beberapa perasaan memang cukup dirayakan sendiri.`
-                    }
-                ]
-            },
-            {
-                section: "BAGIAN V — KENANGAN YANG TETAP HIDUP",
-                desc: "Tentang menerima kehilangan dan menemukan kembali diri sendiri.",
-                chapters: [
-                    {
-                        num: 29,
-                        title: "Bab 29 — Kota yang Masih Mengingat Kita",
-                        content: `Berjalan di sudut-sudut kota kini terasa seperti menyusuri galeri kenangan. Setiap sudut jalan, kedai kopi, dan sudut taman menyimpan bayangan Aisyah.`
-                    },
-                    {
-                        num: 30,
-                        title: "Bab 30 — Jika Suatu Hari Kita Bertemu",
-                        content: `Rizal membayangkan jika kelak takdir membenturkan mereka kembali di masa depan. Akankah mereka saling tersenyum mengangguk, atau justru harus berpura-pura tidak pernah saling mengenal?`
-                    },
-                    {
-                        num: 31,
-                        title: "Bab 31 — Kabar tentang Dirimu",
-                        content: `Setahun berlalu. Melalui kabar burung, Rizal mendengar Aisyah kini telah bahagia dengan kehidupan barunya. Senyum kecil terukir di bibir Rizal—senyum tulus mendoakan kebahagiaannya.`
-                    },
-                    {
-                        num: 32,
-                        title: "Bab 32 — Aku Sudah Tidak Menunggumu",
-                        content: `Rizal menyadari hatinya perlahan pulih. Ia tidak lagi menunggu keajaiban atau menoleh ke belakang. Ia melangkah maju membela hidupnya sendiri.`
-                    },
-                    {
-                        num: 33,
-                        title: "Bab 33 — Pertemuan yang Tak Direncanakan",
-                        content: `Takdir memang suka bercanda. Di sebuah toko buku di bandara, mereka berselisih jalan. Rizal melihat Aisyah. Kali ini tidak ada lagi rasa sesak berlebih, hanya kedamaian yang menyelimuti.`
-                    },
-                    {
-                        num: 34,
-                        title: "Bab 34 — Terima Kasih Pernah Hadir",
-                        content: `Mereka sempat bertukar sapa singkat dan cangkir kopi terakhir sebelum penerbangan. Percakapan dewasa tanpa kepahitan, saling berterima kasih atas pelajaran hidup yang berharga.`
-                    },
-                    {
-                        num: 35,
-                        title: "Bab 35 — Untukmu yang Tak Sempat Kumiliki",
-                        content: `Rizal memandang pesawat yang membawa Aisyah pergi melintasi awan. Ia akhirnya menutup lembaran kisah ini dengan lapang dada. Bukan karena rasa cinta itu telah hilang sepenuhnya, melainkan karena ia telah berdamai dengan kenyataan bahwa tidak semua cinta harus berakhir dengan memiliki.<br><br>Aisyah akan selalu menjadi bagian terindah dari perjalanan hidupnya.`
-                    }
-                ]
-            }
-        ];
+  <script>
+    /**
+     * Data Cerita Asli: "Cinta Dani dan Tyas" (Bab 1 sampai Bab 20)
+     * Setiap bab memiliki nomor, judul, ringkasan singkat, dan array paragraf narasi.
+     */
+    const INITIAL_CHAPTERS = [
+      {
+        number: 1,
+        title: "Hujan di Koridor Perpustakaan",
+        summary: "Pertemuan tak terduga antara Dani dan Tyas saat hujan sore menahan langkah mereka di dekat perpustakaan sekolah.",
+        paragraphs: [
+          "Hujan turun tanpa aba-aba tepat ketika bel pulang sekolah berbunyi. Langit yang semula cerah berubah menjadi kelabu lembut, membasahi halaman sekolah dan menyisakan aroma tanah yang menenangkan.",
+          "Dani berdiri di dekat pintu perpustakaan sambil menepuk-nepuk buku catatan sains yang baru saja ia pinjam. Ia tidak membawa payung, dan sepertinya hujan belum berniat reda dalam waktu dekat.",
+          "Dari arah rak buku sejarah, Tyas berjalan pelan sambil membawa setumpuk kertas mading. Langkahnya terhenti ketika melihat air hujan menetes deras dari atap koridor. Ia menoleh ke arah Dani lalu tersenyum tipis.",
+          "\"Kelihatannya kita punya nasib yang sama sore ini, Dan,\" ujar Tyas sambil merapikan ujung kertas di tangannya. Dani mengangguk kecil, merasa canggung sekaligus lega karena tidak menunggu hujan sendirian."
+        ]
+      },
+      {
+        number: 2,
+        title: "Catatan Kecil di Buku Tugas",
+        summary: "Kerja kelompok matematika membuat Dani dan Tyas mulai saling mengenal kebiasaan dan sifat masing-masing.",
+        paragraphs: [
+          "Keesokan harinya, tugas kelompok matematika menyatukan Dani dan Tyas di meja sudut ruang kelas. Awalnya suasana terasa kaku; Dani terlalu sering mengecek rumus berulang kali, sementara Tyas gemar menuliskan langkah penyelesaian dengan rapi.",
+          "\"Kalau bagian ini dibalik, hasilnya jadi lebih gampang dipahami,\" kata Tyas sambil menunjuk coretan pensil Dani. Dani memperhatikannya dengan serius, lalu menyadari cara Tyas menjelaskan terasa sabar dan tidak menggurui.",
+          "Saat waktu istirahat hampir habis, Dani menemukan selipan kertas kecil di halaman bukunya. Tertulis pesan sederhana: 'Jangan lupa minum air putih, besok kita lanjutkan setengah jam saja.'",
+          "Dani menyimpan kertas itu di saku kemejanya. Ada rasa hangat yang pelan-pelan tumbuh, seperti sinar matahari pagi yang menyelinap di sela tirai."
+        ]
+      },
+      {
+        number: 3,
+        title: "Suara Tawa di Kantin Belakang",
+        summary: "Obrolan ringan tentang musik dan cita-cita membuat percakapan mereka mengalir lebih alami.",
+        paragraphs: [
+          "Kantin belakang sekolah selalu lebih tenang dibanding kantin utama. Di sanalah Dani dan Tyas sering duduk setelah rapat persiapan pentas seni kelas.",
+          "Tyas bercerita tentang keinginannya belajar desain grafis agar bisa membuat cerita bergambar yang bermanfaat bagi banyak orang. Sementara itu, Dani berbagi cerita tentang ketertarikannya pada dunia teknologi dan pembuatan aplikasi sederhana.",
+          "\"Berarti suatu hari nanti, kalau aku bikin komik digital, kamu yang bantu atur websitenya ya, Dan?\" canda Tyas sambil menyeruput es teh manisnya.",
+          "Dani ikut tertawa. \"Deal. Tapi dengan syarat, ceritanya harus punya akhir yang bikin pembaca tersenyum.\""
+        ]
+      },
+      {
+        number: 4,
+        title: "Salah Paham di Papan Pengumuman",
+        summary: "Sebuah miskomunikasi soal jadwal lomba membuat suasana antara Dani dan Tyas sempat renggang.",
+        paragraphs: [
+          "Pagi itu, jadwal lomba antar kelas berubah tanpa pemberitahuan yang jelas. Dani mengira Tyas sudah tahu perubahan jam latihan, sedangkan Tyas menunggu kabar sejak siang hari.",
+          "Ketika mereka bertemu di lorong menjelang jam pulang, nada bicara keduanya terdengar lebih datar dari biasanya. Tidak ada marah yang meledak, hanya rasa kecewa kecil yang muncul karena kurang saling bertanya.",
+          "Sepanjang perjalanan pulang, Dani memikirkan ulang sikapnya. Ia sadar bahwa mengira-ngira perasaan orang lain sering kali memicu jarak yang sebenarnya tidak perlu.",
+          "Malamnya, Dani mengirim pesan singkat kepada Tyas: 'Maaf ya, Tya. Tadi aku kurang cepat ngabarin. Besok pagi kita bahas bareng sebelum masuk kelas.'"
+        ]
+      },
+      {
+        number: 5,
+        title: "Pagi yang Membaik",
+        summary: "Permintaan maaf yang tulus mencairkan suasana dan menguatkan rasa saling percaya.",
+        paragraphs: [
+          "Pesan Dani baru dibalas menjelang subuh, namun isinya membuat pagi terasa jauh lebih ringan. Tyas menulis bahwa ia juga sempat merasa capek dengan kesibukan pekan itu.",
+          "Di taman kecil dekat gerbang sekolah, keduanya bertemu sebelum bel berbunyi. Tyas membawa dua bungkus roti isi cokelat yang dibelinya dalam perjalanan.",
+          "\"Aku juga minta maaf kalau tadi terdengar kurang sabar,\" kata Tyas tulus. Dani menerima roti itu dengan senyum lega.",
+          "Sejak hari itu, mereka sepakat untuk selalu bicara terbuka setiap kali ada hal yang kurang jelas. Persahabatan mereka justru terasa lebih kokoh setelah melewati satu kerikil kecil."
+        ]
+      },
+      {
+        number: 6,
+        title: "Latihan Drama yang Penuh Kejutan",
+        summary: "Persiapan pentas kelas menghadirkan momen lucu dan saling mendukung di atas panggung.",
+        paragraphs: [
+          "Dua minggu menjelang pentas akhir semester, kelas Dani dan Tyas sibuk berlatih drama pendek. Tyas menjadi penulis naskah sekaligus pengarah adegan, sementara Dani membantu tata suara dan perlengkapan.",
+          "Pada suatu latihan, dialog utama mendadak lupa karena suara klakson dari luar pagar. Ruangan hening sesaat sebelum Dani menimpali dengan kalimat spontan yang nyambung dengan alur cerita.",
+          "Teman-teman sekelas bertepuk tangan meriah, dan Tyas menahan tawa sambil menutup wajahnya dengan buku naskah.",
+          "\"Untung ada kamu yang sigap menyelamatkan adegan,\" bisik Tyas saat istirahat. Dani tersenyum bangga, merasa perannya benar-benar berarti."
+        ]
+      },
+      {
+        number: 7,
+        title: "Sepeda di Jalan Kompleks",
+        summary: "Sore hari bersepeda santai memperlihatkan sisi sederhana dan penuh perhatian dari Dani.",
+        paragraphs: [
+          "Akhir pekan sering dimanfaatkan Dani untuk bersepeda keliling kompleks. Sore itu, ia berpapasan dengan Tyas yang sedang berjalan kaki membeli buah bersama adiknya.",
+          "Dani turun dari sepeda dan berjalan pelan di samping mereka. Adik Tyas langsung bercerita panjang lebar tentang permainan barunya, dan Dani mendengarkan dengan penuh perhatian.",
+          "\"Kamu sabar banget ya ngadepin adikku,\" ujar Tyas sambil tersenyum hangat. \"Padahal dia kalau cerita bisa loncat-loncat.\"",
+          "\"Justru seru, kelihatan ceria banget,\" jawab Dani. Dalam hati, ia menyadari bahwa melihat Tyas tersenyum di tengah keluarga adalah pemandangan yang menenangkan."
+        ]
+      },
+      {
+        number: 8,
+        title: "Lampu Belajar dan Semangat Ujian",
+        summary: "Menjelang ujian tengah semester, mereka saling menyemangati agar tetap menjaga kesehatan.",
+        paragraphs: [
+          "Menjelang ujian tengah semester, tumpukan buku latihan mulai memenuhi meja belajar. Dani sering begadang terlalu larut hingga lupa waktu tidur.",
+          "Suatu malam, sebuah pesan masuk ke ponselnya: 'Sudah jam sepuluh malam, Dan. Tutup bukunya dulu, besok pagi otak butuh segar.' Pesan itu dari Tyas.",
+          "Dani menatap layar ponselnya beberapa detik sebelum merapikan pulpen dan bukunya. Ia merasa diperhatikan dengan cara yang wajar dan tulus.",
+          "Keesokan harinya, Dani berterima kasih atas pengingat tersebut. Saling menjaga ritme belajar membuat keduanya tidak merasa berjuang sendirian."
+        ]
+      },
+      {
+        number: 9,
+        title: "Di Balik Layar Pentas Kelas",
+        summary: "Hari pementasan tiba, dan kerja sama Dani serta Tyas berjalan lancar hingga tirai ditutup.",
+        paragraphs: [
+          "Lampu panggung menyala terang ketika pertunjukan dimulai. Dari balik tirai samping, Dani memastikan musik latar masuk tepat pada waktunya.",
+          "Tyas berdiri di dekat bagian depan, memberi isyarat kecil setiap kali pergantian adegan berlangsung. Keduanya saling memahami lewat tatapan mata tanpa perlu banyak kata.",
+          "Ketika tirai akhirnya ditutup dan tepuk tangan penonton menggema, Tyas menoleh ke arah Dani dengan mata berbinar.",
+          "\"Kita berhasil, Dan!\" seru Tyas pelan. Dani mengacungkan jempol sambil tersenyum lebar, ikut merasakan lega yang luar biasa."
+        ]
+      },
+      {
+        number: 10,
+        title: "Perasaan yang Mulai Berbeda",
+        summary: "Dani mulai menyadari bahwa perhatiannya kepada Tyas melampaui sekadar teman sekelas biasa.",
+        paragraphs: [
+          "Setelah pentas selesai, hari-hari kembali berjalan normal. Namun, bagi Dani, ada sesuatu yang terasa berbeda setiap kali nama Tyas disebut.",
+          "Ia mulai memperhatikan hal-hal kecil: cara Tyas merapikan rambut saat berpikir, caranya mengetuk meja pelan ketika sedang menghafal, hingga caranya menyapa teman-teman dengan ramah.",
+          "Dani tidak terburu-buru menamai perasaan itu. Ia ingin memastikannya dengan jujur dan dewasa, tanpa membuat suasana di antara mereka menjadi canggung.",
+          "\"Apakah ini yang namanya mulai peduli lebih dalam?\" gumam Dani pelan sambil memandang langit sore dari balkon rumahnya."
+        ]
+      },
+      {
+        number: 11,
+        title: "Kunjungan ke Pameran Buku",
+        summary: "Jalan bersama ke pameran buku lokal memberi ruang obrolan yang lebih dalam dan bermakna.",
+        paragraphs: [
+          "Sabtu pagi, Dani dan Tyas mengunjungi pameran buku di pusat kota bersama beberapa teman lain, lalu terpisah di bagian rak sastra dan inspirasi.",
+          "Tyas memilih sebuah buku kumpulan cerpen tentang kehidupan sehari-hari, sementara Dani tertarik pada buku biografi tokoh-tokoh muda yang tekun berkarya.",
+          "\"Menurutmu, apa hal paling berharga dari sebuah proses?\" tanya Tyas sambil membolak-balik halaman buku di tangannya.",
+          "Dani menjawab pelan, \"Orang-orang yang tetap bertahan dan saling menguatkan saat prosesnya nggak selalu mudah.\" Tyas menatapnya sebentar, lalu mengangguk setuju."
+        ]
+      },
+      {
+        number: 12,
+        title: "Surat untuk Masa Depan",
+        summary: "Kegiatan menulis surat untuk diri sendiri di kelas membuka harapan tentang persahabatan dan mimpi.",
+        paragraphs: [
+          "Dalam pelajaran bahasa Indonesia, guru meminta setiap siswa menulis surat singkat untuk diri sendiri setahun ke depan.",
+          "Tyas menulis tentang harapannya agar tetap rendah hati, berani mencoba hal baru, dan tidak mudah menyerah pada rintangan kecil.",
+          "Sementara itu, Dani menuliskan harapan agar ia selalu menjadi pribadi yang jujur pada perasaan sendiri dan mampu menghargai orang-orang baik di sekitarnya.",
+          "Saat amplop-amplop itu dikumpulkan, Tyas sempat melirik ke arah Dani dan tersenyum penuh arti, seolah memahami betapa banyak cerita yang telah mereka lalui."
+        ]
+      },
+      {
+        number: 13,
+        title: "Ketika Tyas Membutuhkan Dukungan",
+        summary: "Tyas merasa sedih karena lomba menulisnya belum meraih juara, dan Dani hadir mendengarkan dengan tulus.",
+        paragraphs: [
+          "Pengumuman lomba menulis cerpen tingkat kota tidak membawa nama Tyas di daftar pemenang. Meski sudah berusaha maksimal, rasa kecewa tetap sempat singgah di hatinya.",
+          "Di bangku taman sekolah setelah jam pulang, Tyas menunduk memandang kertas naskahnya. Dani duduk di sampingnya tanpa langsung memberi nasihat yang berlebihan.",
+          "\"Naskahmu bagus banget, Tya. Aku baca dari awal sampai akhir dan ceritanya hidup,\" kata Dani tenang. \"Hasil lomba memang nggak selalu sesuai rencana, tapi tulisanmu tetap punya nilai.\"",
+          "Tyas menarik napas panjang, lalu tersenyum tipis. \"Makasih ya, Dan. Kadang didengerin tanpa dihakimi itu udah cukup bikin lega.\""
+        ]
+      },
+      {
+        number: 14,
+        title: "Secangkir Cokelat Hangat",
+        summary: "Momen sederhana sepulang les memperkuat kedekatan emosional mereka secara wajar.",
+        paragraphs: [
+          "Udara malam terasa agak dingin setelah gerimis singkat mengguyur jalanan. Dani mengantar Tyas hingga ke depan rumah setelah selesai mengikuti bimbingan belajar.",
+          "Ibu Tyas menyambut dengan ramah dan menawarkan segelas cokelat hangat untuk mereka berdua sebelum Dani pulang.",
+          "Duduk di teras rumah, mereka berbincang ringan tentang rencana liburan sekolah yang tinggal beberapa pekan lagi.",
+          "\"Kamu kelihatan lebih tenang hari ini,\" kata Dani. Tyas mengangguk pelan. \"Karena aku nggak memendam semuanya sendiri lagi.\""
+        ]
+      },
+      {
+        number: 15,
+        title: "Rencana Bakti Sosial Kelas",
+        summary: "Keduanya bekerja sama menggalang buku bacaan anak untuk taman baca lingkungan sekitar.",
+        paragraphs: [
+          "Kelas Dani dan Tyas merencanakan kegiatan bakti sosial berupa donasi buku cerita dan alat tulis untuk taman baca di lingkungan sekitar.",
+          "Tyas bertugas mendata buku-buku yang layak baca dan menyusun daftar kebutuhan, sementara Dani mengoordinasikan pengumpulan kardus dan jadwal pengantaran.",
+          "Setiap kali ada teman yang menyumbangkan buku, Tyas menuliskan catatan terima kasih kecil di bagian sampul dalam.",
+          "Melihat semangat Tyas berbagi, Dani semakin yakin bahwa rasa sukanya tumbuh karena kebaikan hati yang nyata."
+        ]
+      },
+      {
+        number: 16,
+        title: "Jarak yang Menguji Kesabaran",
+        summary: "Kesibukan keluarga membuat mereka jarang bertemu selama sepekan, menguji kejujuran rasa.",
+        paragraphs: [
+          "Selama satu minggu penuh, jadwal Dani dan Tyas jarang beririsan. Dani harus membantu urusan keluarga di rumah, sedangkan Tyas sibuk mendampingi adiknya yang sakit flu ringan.",
+          "Komunikasi mereka hanya berlangsung lewat pesan singkat pada malam hari. Tidak ada keluhan, hanya kabar singkat yang saling menenangkan.",
+          "Di tengah kesibukan itu, Dani menyadari bahwa jarak sementara justru membuat pikirannya semakin jernih: ia benar-benar menyayangi Tyas dengan tulus.",
+          "Begitu pula Tyas; ia menyadari bahwa kehadiran Dani dalam kesehariannya telah menjadi bagian yang ia nantikan."
+        ]
+      },
+      {
+        number: 17,
+        title: "Obrolan Jujur di Bawah Pohon Rindang",
+        summary: "Dani akhirnya menyampaikan isi hatinya dengan sopan dan penuh rasa hormat kepada Tyas.",
+        paragraphs: [
+          "Hari Jumat siang, setelah kegiatan taman baca selesai, Dani mengajak Tyas duduk sebentar di bawah pohon rindang dekat lapangan.",
+          "Jantung Dani berdetak lebih cepat dari biasanya, namun ia berusaha berbicara dengan tenang dan jelas.",
+          "\"Tya, selama kita bareng dari awal semester, aku belajar banyak hal,\" ucap Dani pelan. \"Jujur, perasaanku ke kamu sekarang lebih dari sekadar teman biasa. Aku suka caramu peduli dan membuat suasana jadi hangat. Tapi aku nggak mau bikin kamu tertekan—aku cuma mau jujur.\"",
+          "Tyas terdiam sejenak, menatap daun-daun yang bergerak tertiup angin, lalu tersenyum lembut. \"Aku hargai banget kejujuranmu, Dan. Sebenarnya, aku juga merasa nyaman banget kalau ada kamu.\""
+        ]
+      },
+      {
+        number: 18,
+        title: "Langkah Pelan yang Saling Menguatkan",
+        summary: "Keduanya memilih menjalani hubungan yang sehat, saling mendukung belajar dan bertumbuh.",
+        paragraphs: [
+          "Tidak ada janji yang muluk-muluk atau sikap yang berlebihan setelah obrolan jujur itu. Dani dan Tyas sepakat untuk melangkah dengan wajar dan saling menghormati.",
+          "Mereka tetap fokus pada pelajaran, kegiatan sekolah, dan keluarga masing-masing. Rasa saling suka itu hadir sebagai penyemangat, bukan beban.",
+          "\"Kita jalani pelan-pelan aja ya, Dan. Sambil sama-sama jadi versi terbaik dari diri kita,\" ujar Tyas dengan nada penuh keyakinan.",
+          "\"Setuju, Tya,\" jawab Dani sambil tersenyum tulus. \"Saling dukung dan tetap saling jaga.\""
+        ]
+      },
+      {
+        number: 19,
+        title: "Senja di Taman Kota",
+        summary: "Menjelang akhir semester, momen santai di taman kota menjadi ruang syukur atas perjalanan mereka.",
+        paragraphs: [
+          "Langit senja berwarna jingga keemasan memayungi taman kota yang ramai oleh keluarga dan pelajar yang bersantai.",
+          "Dani dan Tyas duduk di bangku kayu sambil membahas rencana membaca buku bersama selama libur sekolah.",
+          "Mereka mengingat kembali awal mula pertemuan mereka saat hujan di koridor perpustakaan, salah paham kecil yang cepat diselesaikan, hingga kerja sama di berbagai kegiatan.",
+          "\"Ternyata hal-hal sederhana sering kali meninggalkan kesan paling dalam,\" kata Tyas pelan. Dani mengangguk, menyimpan momen senja itu dalam ingatan."
+        ]
+      },
+      {
+        number: 20,
+        title: "Awal yang Hangat untuk Babak Baru",
+        summary: "Bab penutup merangkum tumbuhnya rasa saling peduli dan harapan baik untuk perjalanan mereka ke depan.",
+        paragraphs: [
+          "Semester pun berakhir dengan catatan yang manis. Nilai tugas membaik, proyek kelas tuntas, dan persahabatan yang berubah menjadi cinta remaja yang sehat terasa semakin dewasa.",
+          "Dani menatap buku catatannya yang penuh dengan ide-ide baru, sementara Tyas menyiapkan sketsa cerita untuk liburan mendatang.",
+          "Cinta bagi Dani dan Tyas bukan sekadar rasa deg-degan sesaat, melainkan kemauan untuk saling mendengar, menghargai proses, dan tumbuh bersama dalam kebaikan.",
+          "Dengan langkah ringan dan hati yang lapang, keduanya menyambut babak baru hari esok—dengan senyum yang tulus dan harapan yang cerah."
+        ]
+      }
+    ];
 
-        // Global App State
-        let currentChapterNum = 1;
-        let fontSizePercent = 100;
-        let isBookmarked = false;
+    // Kunci penyimpanan di localStorage
+    const STORAGE_KEY_CHAPTERS = "cinta_dani_tyas_chapters_v1";
+    const STORAGE_KEY_PREFS = "cinta_dani_tyas_prefs_v1";
 
-        // Initialize App
-        window.addEventListener('DOMContentLoaded', () => {
-            renderDrawerList();
-            loadChapter(1);
+    // State aplikasi
+    let chapters = [];
+    let currentChapterIndex = 0;
+    let isEditing = false;
+    let searchQuery = "";
+    let prefs = {
+      fontSize: "md", // sm | md | lg
+      theme: "light"   // light | sepia | dark
+    };
+
+    // Referensi elemen DOM
+    const el = {
+      chapterListNav: document.getElementById("chapterListNav"),
+      chapterSearchInput: document.getElementById("chapterSearchInput"),
+      chapterSidebar: document.getElementById("chapterSidebar"),
+      mobileMenuBtn: document.getElementById("mobileMenuBtn"),
+      closeMobileMenuBtn: document.getElementById("closeMobileMenuBtn"),
+      chapterBadge: document.getElementById("chapterBadge"),
+      editedIndicator: document.getElementById("editedIndicator"),
+      chapterTitle: document.getElementById("chapterTitle"),
+      chapterSummary: document.getElementById("chapterSummary"),
+      readModeContainer: document.getElementById("readModeContainer"),
+      editModeContainer: document.getElementById("editModeContainer"),
+      toggleEditBtn: document.getElementById("toggleEditBtn"),
+      toggleEditLabel: document.getElementById("toggleEditLabel"),
+      editTitleInput: document.getElementById("editTitleInput"),
+      editSummaryInput: document.getElementById("editSummaryInput"),
+      editContentInput: document.getElementById("editContentInput"),
+      saveEditBtn: document.getElementById("saveEditBtn"),
+      cancelEditBtn: document.getElementById("cancelEditBtn"),
+      revertSingleChapterBtn: document.getElementById("revertSingleChapterBtn"),
+      resetAllEditsBtn: document.getElementById("resetAllEditsBtn"),
+      prevChapterBtn: document.getElementById("prevChapterBtn"),
+      nextChapterBtn: document.getElementById("nextChapterBtn"),
+      progressLabel: document.getElementById("progressLabel"),
+      progressBar: document.getElementById("progressBar"),
+      downloadChapterBtn: document.getElementById("downloadChapterBtn"),
+      downloadAllTxtBtn: document.getElementById("downloadAllTxtBtn"),
+      downloadAllHtmlBtn: document.getElementById("downloadAllHtmlBtn"),
+      bottomDownloadChapterBtn: document.getElementById("bottomDownloadChapterBtn"),
+      bottomDownloadAllTxtBtn: document.getElementById("bottomDownloadAllTxtBtn"),
+      bottomDownloadAllHtmlBtn: document.getElementById("bottomDownloadAllHtmlBtn"),
+      printBtn: document.getElementById("printBtn"),
+      toastContainer: document.getElementById("toastContainer")
+    };
+
+    /**
+     * Menampilkan pesan notifikasi ramah (tanpa alert)
+     */
+    function showToast(message, type = "info") {
+      try {
+        const toast = document.createElement("div");
+        const colorClass =
+          type === "success"
+            ? "bg-emerald-600 text-white"
+            : type === "warning"
+            ? "bg-amber-600 text-white"
+            : "bg-slate-900 text-white";
+
+        toast.className = `${colorClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium transition-all duration-300`;
+        toast.textContent = message;
+        el.toastContainer.appendChild(toast);
+
+        setTimeout(() => {
+          toast.style.opacity = "0";
+          toast.style.transform = "translateY(8px)";
+          setTimeout(() => toast.remove(), 300);
+        }, 2600);
+      } catch (err) {
+        console.error("Gagal menampilkan notifikasi:", err);
+      }
+    }
+
+    /**
+     * Memuat data bab dan preferensi dari localStorage dengan penanganan error
+     */
+    function loadState() {
+      try {
+        const savedChapters = localStorage.getItem(STORAGE_KEY_CHAPTERS);
+        if (savedChapters) {
+          const parsed = JSON.parse(savedChapters);
+          if (Array.isArray(parsed) && parsed.length === 20) {
+            chapters = parsed;
+          } else {
+            chapters = cloneInitialChapters();
+          }
+        } else {
+          chapters = cloneInitialChapters();
+        }
+      } catch (err) {
+        console.error("Error memuat bab:", err);
+        chapters = cloneInitialChapters();
+      }
+
+      try {
+        const savedPrefs = localStorage.getItem(STORAGE_KEY_PREFS);
+        if (savedPrefs) {
+          const parsedPrefs = JSON.parse(savedPrefs);
+          if (parsedPrefs.fontSize) prefs.fontSize = parsedPrefs.fontSize;
+          if (parsedPrefs.theme) prefs.theme = parsedPrefs.theme;
+        }
+      } catch (err) {
+        console.error("Error memuat preferensi:", err);
+      }
+    }
+
+    function cloneInitialChapters() {
+      return JSON.parse(JSON.stringify(INITIAL_CHAPTERS));
+    }
+
+    function saveChaptersToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CHAPTERS, JSON.stringify(chapters));
+      } catch (err) {
+        console.error("Gagal menyimpan ke localStorage:", err);
+        showToast("Penyimpanan lokal penuh, perubahan tetap aktif di sesi ini.", "warning");
+      }
+    }
+
+    function savePrefsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PREFS, JSON.stringify(prefs));
+      } catch (err) {
+        console.error("Gagal menyimpan preferensi:", err);
+      }
+    }
+
+    /**
+     * Mengecek apakah suatu bab telah diedit dari versi aslinya
+     */
+    function isChapterModified(index) {
+      const current = chapters[index];
+      const original = INITIAL_CHAPTERS[index];
+      if (!current || !original) return false;
+      return (
+        current.title !== original.title ||
+        current.summary !== original.summary ||
+        JSON.stringify(current.paragraphs) !== JSON.stringify(original.paragraphs)
+      );
+    }
+
+    /**
+     * Menerapkan tema terang/sepia/gelap dan ukuran huruf
+     */
+    function applyPreferences() {
+      document.body.classList.remove("theme-light", "theme-sepia", "theme-dark");
+      document.body.classList.add(`theme-${prefs.theme}`);
+
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        const isActive = btn.dataset.theme === prefs.theme;
+        btn.classList.toggle("bg-rose-600", isActive);
+        btn.classList.toggle("text-white", isActive);
+      });
+
+      el.readModeContainer.classList.remove("reading-sm", "reading-md", "reading-lg");
+      el.readModeContainer.classList.add(`reading-${prefs.fontSize}`);
+
+      document.querySelectorAll(".font-size-btn").forEach((btn) => {
+        const isActive = btn.dataset.fontSize === prefs.fontSize;
+        btn.classList.toggle("bg-rose-600", isActive);
+        btn.classList.toggle("text-white", isActive);
+      });
+    }
+
+    /**
+     * Merender daftar navigasi Bab 1–20 di sidebar
+     */
+    function renderChapterList() {
+      const q = searchQuery.trim().toLowerCase();
+      el.chapterListNav.innerHTML = "";
+
+      const filtered = chapters
+        .map((ch, idx) => ({ ch, idx }))
+        .filter(({ ch }) => {
+          if (!q) return true;
+          return (
+            `bab ${ch.number}`.includes(q) ||
+            ch.title.toLowerCase().includes(q) ||
+            ch.summary.toLowerCase().includes(q)
+          );
         });
 
-        // Render Drawer List
-        function renderDrawerList() {
-            const drawerList = document.getElementById('drawerList');
-            drawerList.innerHTML = '';
+      if (filtered.length === 0) {
+        el.chapterListNav.innerHTML = `<p class="text-xs muted-text py-4 text-center">Tidak ada bab yang cocok dengan pencarian.</p>`;
+        return;
+      }
 
-            novelData.forEach((sec) => {
-                const sectionEl = document.createElement('div');
-                sectionEl.className = 'mb-6';
-                sectionEl.innerHTML = `
-                    <div class="mb-2">
-                        <h4 class="text-xs font-bold text-rose-400 uppercase tracking-wider">${sec.section}</h4>
-                        <p class="text-[11px] text-slate-400 italic">${sec.desc}</p>
-                    </div>
-                    <div class="space-y-1 pl-1">
-                        ${sec.chapters.map(ch => `
-                            <button onclick="selectChapter(${ch.num})" class="w-full text-left px-3 py-2 rounded-lg text-xs sm:text-sm transition flex items-center justify-between ${ch.num === currentChapterNum ? 'bg-rose-500/20 text-rose-300 font-semibold border border-rose-500/30' : 'text-slate-300 hover:bg-slate-800/60'}">
-                                <span class="truncate">${ch.title}</span>
-                                ${ch.num === currentChapterNum ? '<i class="fa-solid fa-book-open text-xs text-rose-400"></i>' : ''}
-                            </button>
-                        `).join('')}
-                    </div>
-                `;
-                drawerList.appendChild(sectionEl);
-            });
+      filtered.forEach(({ ch, idx }) => {
+        const active = idx === currentChapterIndex;
+        const modified = isChapterModified(idx);
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `w-full text-left px-3.5 py-2.5 rounded-xl transition flex items-start justify-between gap-2 ${
+          active
+            ? "bg-rose-600 text-white shadow-sm"
+            : "hover:bg-rose-500/10"
+        }`;
+
+        btn.innerHTML = `
+          <div class="min-w-0">
+            <div class="text-xs font-semibold ${active ? "text-rose-100" : "text-rose-500"}">
+              Bab ${ch.number}
+            </div>
+            <div class="text-sm font-medium truncate">
+              ${escapeHtml(ch.title)}
+            </div>
+          </div>
+          ${
+            modified
+              ? `<span class="shrink-0 text-[10px] px-1.5 py-0.5 rounded-md font-semibold ${
+                  active ? "bg-white/20 text-white" : "bg-amber-500/15 text-amber-600"
+                }">Edit</span>`
+              : ""
+          }
+        `;
+
+        btn.addEventListener("click", () => {
+          selectChapter(idx);
+          // Tutup drawer di layar kecil
+          if (window.innerWidth < 1024) {
+            el.chapterSidebar.classList.add("hidden");
+          }
+        });
+
+        el.chapterListNav.appendChild(btn);
+      });
+    }
+
+    /**
+     * Merender bab aktif ke area bacaan
+     */
+    function renderActiveChapter() {
+      const ch = chapters[currentChapterIndex];
+      if (!ch) return;
+
+      el.chapterBadge.textContent = `BAB ${ch.number}`;
+      el.chapterTitle.textContent = ch.title;
+      el.chapterSummary.textContent = ch.summary;
+      el.editedIndicator.classList.toggle("hidden", !isChapterModified(currentChapterIndex));
+
+      // Render paragraf narasi
+      el.readModeContainer.innerHTML = "";
+      ch.paragraphs.forEach((pText) => {
+        const p = document.createElement("p");
+        p.textContent = pText;
+        el.readModeContainer.appendChild(p);
+      });
+
+      // Update tombol Sebelumnya / Berikutnya
+      el.prevChapterBtn.disabled = currentChapterIndex === 0;
+      el.nextChapterBtn.disabled = currentChapterIndex === chapters.length - 1;
+
+      // Update indikator kemajuan
+      const pct = Math.round(((currentChapterIndex + 1) / chapters.length) * 100);
+      el.progressLabel.textContent = `Bab ${ch.number} dari ${chapters.length}`;
+      el.progressBar.style.width = `${pct}%`;
+
+      // Sinkronkan form edit jika sedang terbuka
+      if (isEditing) {
+        populateEditForm();
+      }
+    }
+
+    /**
+     * Memilih bab tertentu dan menggulir ke atas dengan halus
+     */
+    function selectChapter(index) {
+      if (index < 0 || index >= chapters.length) return;
+      currentChapterIndex = index;
+      renderChapterList();
+      renderActiveChapter();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Mengatur mode edit bab aktif
+     */
+    function setEditMode(enable) {
+      isEditing = enable;
+      el.readModeContainer.classList.toggle("hidden", enable);
+      el.editModeContainer.classList.toggle("hidden", !enable);
+      el.toggleEditLabel.textContent = enable ? "Sedang Mengedit" : "Edit Bab Ini";
+
+      if (enable) {
+        populateEditForm();
+      }
+    }
+
+    function populateEditForm() {
+      const ch = chapters[currentChapterIndex];
+      el.editTitleInput.value = ch.title;
+      el.editSummaryInput.value = ch.summary;
+      el.editContentInput.value = ch.paragraphs.join("\n\n");
+    }
+
+    function saveChapterEdit() {
+      const titleVal = el.editTitleInput.value.trim();
+      const summaryVal = el.editSummaryInput.value.trim();
+      const rawContent = el.editContentInput.value.trim();
+
+      if (!titleVal) {
+        showToast("Judul bab tidak boleh kosong.", "warning");
+        return;
+      }
+
+      const paragraphs = rawContent
+        ? rawContent.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+        : ["(Belum ada isi narasi pada bab ini.)"];
+
+      chapters[currentChapterIndex] = {
+        ...chapters[currentChapterIndex],
+        title: titleVal,
+        summary: summaryVal || "Ringkasan bab belum diisi.",
+        paragraphs
+      };
+
+      saveChaptersToStorage();
+      setEditMode(false);
+      renderChapterList();
+      renderActiveChapter();
+      showToast(`Bab ${chapters[currentChapterIndex].number} berhasil disimpan!`, "success");
+    }
+
+    function revertSingleChapter() {
+      const original = INITIAL_CHAPTERS[currentChapterIndex];
+      chapters[currentChapterIndex] = JSON.parse(JSON.stringify(original));
+      saveChaptersToStorage();
+      setEditMode(false);
+      renderChapterList();
+      renderActiveChapter();
+      showToast(`Bab ${original.number} dikembalikan ke teks asli.`, "info");
+    }
+
+    function resetAllChapters() {
+      chapters = cloneInitialChapters();
+      saveChaptersToStorage();
+      setEditMode(false);
+      renderChapterList();
+      renderActiveChapter();
+      showToast("Seluruh bab (1–20) telah dikembalikan ke naskah asli.", "info");
+    }
+
+    /**
+     * Membuat format teks bersih untuk satu bab atau seluruh cerita
+     */
+    function formatChapterAsText(ch) {
+      const lines = [
+        `========================================`,
+        `CINTA DANI DAN TYAS — BAB ${ch.number}`,
+        `${ch.title.toUpperCase()}`,
+        `========================================`,
+        ``,
+        `Ringkasan: ${ch.summary}`,
+        ``,
+        ...ch.paragraphs.flatMap((p) => [p, ``])
+      ];
+      return lines.join("\n");
+    }
+
+    function formatAllChaptersAsText() {
+      const header = [
+        `CINTA DANI DAN TYAS (BAB 1 SAMPAI BAB 20)`,
+        `Cerita Fiksi Remaja tentang Persahabatan, Kepedulian, dan Perjalanan Perasaan`,
+        `Diunduh pada: ${new Date().toLocaleDateString("id-ID", { dateStyle: "full" })}`,
+        ``
+      ].join("\n");
+
+      const body = chapters.map((ch) => formatChapterAsText(ch)).join("\n");
+      return header + "\n" + body;
+    }
+
+    function formatAllChaptersAsHtml() {
+      const chaptersHtml = chapters
+        .map(
+          (ch) => `
+          <section class="chapter">
+            <div class="chapter-num">BAB ${ch.number}</div>
+            <h2>${escapeHtml(ch.title)}</h2>
+            <p class="summary"><strong>Ringkasan:</strong> ${escapeHtml(ch.summary)}</p>
+            <div class="body-text">
+              ${ch.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}
+            </div>
+          </section>
+        `
+        )
+        .join("\n<hr/>\n");
+
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinta Dani dan Tyas (Bab 1–20)</title>
+  <style>
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      max-width: 780px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.85;
+      color: #1e293b;
+      background: #ffffff;
+    }
+    header {
+      text-align: center;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 24px;
+      margin-bottom: 36px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 8px; color: #be123c; }
+    .subtitle { color: #64748b; font-size: 0.95rem; }
+    .chapter-num { font-size: 0.85rem; font-weight: bold; letter-spacing: 0.08em; color: #e11d48; }
+    h2 { font-size: 1.5rem; margin: 4px 0 12px; }
+    .summary { background: #f8fafc; padding: 12px 16px; border-left: 4px solid #fb7185; font-size: 0.95rem; color: #475569; }
+    .body-text p { margin: 14px 0; text-align: justify; }
+    hr { border: none; border-top: 1px dashed #cbd5e1; margin: 36px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Cinta Dani dan Tyas</h1>
+    <div class="subtitle">Edisi Lengkap Bab 1 sampai Bab 20</div>
+  </header>
+  ${chaptersHtml}
+</body>
+</html>`;
+    }
+
+    /**
+     * Memicu unduhan berkas langsung di peramban menggunakan Blob
+     */
+    function triggerDownload(content, filename, mimeType = "text/plain;charset=utf-8") {
+      try {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(`Berhasil mengunduh ${filename}`, "success");
+      } catch (err) {
+        console.error("Gagal mengunduh berkas:", err);
+        showToast("Maaf, unduhan gagal diproses di peramban ini.", "warning");
+      }
+    }
+
+    function slugifyTitle(str) {
+      return str
+        .toLowerCase()
+        .replace(/[^a-z0-9\s-]/g, "")
+        .trim()
+        .replace(/\s+/g, "-")
+        .slice(0, 40);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * Menghubungkan seluruh event listener
+     */
+    function bindEvents() {
+      // Navigasi Bab Sebelumnya / Berikutnya
+      el.prevChapterBtn.addEventListener("click", () => {
+        if (currentChapterIndex > 0) selectChapter(currentChapterIndex - 1);
+      });
+
+      el.nextChapterBtn.addEventListener("click", () => {
+        if (currentChapterIndex < chapters.length - 1) selectChapter(currentChapterIndex + 1);
+      });
+
+      // Pencarian bab
+      el.chapterSearchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderChapterList();
+      });
+
+      // Menu drawer mobile
+      el.mobileMenuBtn.addEventListener("click", () => {
+        el.chapterSidebar.classList.remove("hidden");
+      });
+
+      el.closeMobileMenuBtn.addEventListener("click", () => {
+        el.chapterSidebar.classList.add("hidden");
+      });
+
+      // Pengaturan ukuran huruf
+      document.querySelectorAll(".font-size-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          prefs.fontSize = btn.dataset.fontSize;
+          savePrefsToStorage();
+          applyPreferences();
+        });
+      });
+
+      // Pengaturan tema baca
+      document.querySelectorAll(".theme-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          prefs.theme = btn.dataset.theme;
+          savePrefsToStorage();
+          applyPreferences();
+        });
+      });
+
+      // Mode edit per bab
+      el.toggleEditBtn.addEventListener("click", () => {
+        setEditMode(!isEditing);
+      });
+
+      el.cancelEditBtn.addEventListener("click", () => {
+        setEditMode(false);
+      });
+
+      el.saveEditBtn.addEventListener("click", saveChapterEdit);
+      el.revertSingleChapterBtn.addEventListener("click", revertSingleChapter);
+      el.resetAllEditsBtn.addEventListener("click", resetAllChapters);
+
+      // Unduh bab aktif (.txt)
+      const handleDownloadCurrentChapter = () => {
+        const ch = chapters[currentChapterIndex];
+        const fileName = `Cinta-Dani-dan-Tyas-Bab-${ch.number}-${slugifyTitle(ch.title)}.txt`;
+        triggerDownload(formatChapterAsText(ch), fileName, "text/plain;charset=utf-8");
+      };
+
+      // Unduh semua bab (.txt)
+      const handleDownloadAllTxt = () => {
+        triggerDownload(
+          formatAllChaptersAsText(),
+          "Cinta-Dani-dan-Tyas-Bab-1-sampai-20.txt",
+          "text/plain;charset=utf-8"
+        );
+      };
+
+      // Unduh semua bab (.html)
+      const handleDownloadAllHtml = () => {
+        triggerDownload(
+          formatAllChaptersAsHtml(),
+          "Cinta-Dani-dan-Tyas-Bab-1-sampai-20.html",
+          "text/html;charset=utf-8"
+        );
+      };
+
+      el.downloadChapterBtn.addEventListener("click", handleDownloadCurrentChapter);
+      el.bottomDownloadChapterBtn.addEventListener("click", handleDownloadCurrentChapter);
+
+      el.downloadAllTxtBtn.addEventListener("click", handleDownloadAllTxt);
+      el.bottomDownloadAllTxtBtn.addEventListener("click", handleDownloadAllTxt);
+
+      el.downloadAllHtmlBtn.addEventListener("click", handleDownloadAllHtml);
+      el.bottomDownloadAllHtmlBtn.addEventListener("click", handleDownloadAllHtml);
+
+      // Cetak / Simpan sebagai PDF
+      el.printBtn.addEventListener("click", () => {
+        window.print();
+      });
+
+      // Navigasi keyboard panah kiri/kanan saat tidak mengetik di input/textarea
+      document.addEventListener("keydown", (e) => {
+        const tag = document.activeElement?.tagName?.toLowerCase();
+        if (tag === "input" || tag === "textarea") return;
+
+        if (e.key === "ArrowLeft" && currentChapterIndex > 0) {
+          selectChapter(currentChapterIndex - 1);
+        } else if (e.key === "ArrowRight" && currentChapterIndex < chapters.length - 1) {
+          selectChapter(currentChapterIndex + 1);
         }
+      });
+    }
 
-        // Load Specific Chapter
-        function loadChapter(num) {
-            currentChapterNum = num;
-            
-            // Find Chapter and Section Data
-            let foundChapter = null;
-            let foundSection = null;
-
-            for (const sec of novelData) {
-                const match = sec.chapters.find(c => c.num === num);
-                if (match) {
-                    foundChapter = match;
-                    foundSection = sec;
-                    break;
-                }
-            }
-
-            if (!foundChapter) return;
-
-            // Update UI Elements
-            document.getElementById('currentSectionTitle').innerText = foundSection.section;
-            document.getElementById('currentChapterTitle').innerText = foundChapter.title;
-            document.getElementById('chapterContent').innerHTML = foundChapter.content;
-            document.getElementById('chapterIndicator').innerText = `${num} / 35`;
-
-            // Toggle Quote Box at Chapter 35
-            const quoteBox = document.getElementById('quoteBox');
-            if (num === 35) {
-                quoteBox.classList.remove('hidden');
-            } else {
-                quoteBox.classList.add('hidden');
-            }
-
-            // Navigation Buttons State
-            document.getElementById('btnPrevChapter').disabled = (num === 1);
-            document.getElementById('btnNextChapter').disabled = (num === 35);
-
-            // Refresh Drawer Highlight
-            renderDrawerList();
-
-            // Scroll to Top Reader
-            document.getElementById('readerContainer').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Chapter Navigation Next/Prev
-        function navigateChapter(direction) {
-            const target = currentChapterNum + direction;
-            if (target >= 1 && target <= 35) {
-                loadChapter(target);
-            }
-        }
-
-        function selectChapter(num) {
-            loadChapter(num);
-            toggleDrawer();
-        }
-
-        // Toggle Drawer Modal
-        function toggleDrawer() {
-            const drawerContent = document.getElementById('drawerContent');
-            const drawerOverlay = document.getElementById('drawerOverlay');
-
-            if (drawerContent.classList.contains('-translate-x-full')) {
-                drawerContent.classList.remove('-translate-x-full');
-                drawerOverlay.classList.remove('hidden');
-            } else {
-                drawerContent.classList.add('-translate-x-full');
-                drawerOverlay.classList.add('hidden');
-            }
-        }
-
-        // Toggle Bookmark
-        function toggleBookmark() {
-            isBookmarked = !isBookmarked;
-            const icon = document.getElementById('bookmarkIcon');
-            const btn = document.getElementById('btnBookmark');
-
-            if (isBookmarked) {
-                icon.className = 'fa-solid fa-bookmark text-rose-500 text-lg';
-                btn.classList.add('border-rose-500/50', 'bg-rose-950/30');
-            } else {
-                icon.className = 'fa-regular fa-bookmark text-lg';
-                btn.classList.remove('border-rose-500/50', 'bg-rose-950/30');
-            }
-        }
-
-        // Font Size Scale Controller
-        function changeFontSize(delta) {
-            fontSizePercent += delta;
-            if (fontSizePercent < 80) fontSizePercent = 80;
-            if (fontSizePercent > 150) fontSizePercent = 150;
-
-            document.getElementById('fontSizeDisplay').innerText = `${fontSizePercent}%`;
-            document.getElementById('chapterContent').style.fontSize = `${fontSizePercent / 100 * 1.125}rem`;
-        }
-
-        // Alert Close
-        function closeAlert() {
-            document.getElementById('alertBanner').style.display = 'none';
-        }
-
-        // Extra UI Placeholders
-        function openSettings() {
-            alert('Menu Pengaturan Layout & Tampilan');
-        }
-
-        function toggleReaderMode() {
-            document.body.classList.toggle('px-3');
-            document.getElementById('readerContainer').classList.toggle('max-w-none');
-        }
-
-        function toggleTheme() {
-            alert('Mode Malam aktif secara bawaan.');
-        }
-
-        // Download Modals Logic
-        function downloadNovelModal() {
-            document.getElementById('downloadModal').classList.remove('hidden');
-        }
-
-        function closeDownloadModal() {
-            document.getElementById('downloadModal').classList.add('hidden');
-        }
-
-        // Download Novel as Plain Text
-        function downloadAsTXT() {
-            let fullText = `UNTUKMU YANG TAK SEMPAT KUMILIKI\n`;
-            fullText += `Penulis: Jalon Starboy\n`;
-            fullText += `Genre: Romance, Sad Romance, Drama, Slice of Life\n`;
-            fullText += `Tokoh Utama: Rizal dan Aisyah\n\n`;
-            fullText += `=========================================\n\n`;
-
-            novelData.forEach(sec => {
-                fullText += `\n--- ${sec.section} ---\n`;
-                fullText += `${sec.desc}\n\n`;
-
-                sec.chapters.forEach(ch => {
-                    fullText += `\n${ch.title}\n`;
-                    fullText += `${ch.content.replace(/<br\s*[\/]?>/gi, "\n")}\n\n`;
-                });
-            });
-
-            fullText += `\n=========================================\n`;
-            fullText += `INTI NOVEL:\n"Aisyah, jika suatu hari kamu bertanya siapa yang pernah mencintaimu dengan tulus, mungkin namaku tidak akan pernah kamu sebut. Namun, aku akan selalu mengingatmu sebagai seseorang yang pernah membuatku percaya bahwa kebahagiaan bisa sesederhana melihat satu nama muncul di layar ponselku." ❤️\n`;
-
-            const blob = new Blob([fullText], { type: 'text/plain;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = 'Untukmu_Yang_Tak_Sempat_Kumiliki_JalonStarboy.txt';
-            link.click();
-            closeDownloadModal();
-        }
-
-        // Download Novel as Runnable Web App HTML
-        function downloadAsHTML() {
-            const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
-            const link = document.createElement('a');
-            link.href = URL.createObjectURL(blob);
-            link.download = 'Untukmu_Yang_Tak_Sempat_Kumiliki_Offline.html';
-            link.click();
-            closeDownloadModal();
-        }
-    </script>
+    // Inisialisasi aplikasi saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      applyPreferences();
+      renderChapterList();
+      renderActiveChapter();
+      bindEvents();
+    });
+  </script>
 </body>
 </html>
